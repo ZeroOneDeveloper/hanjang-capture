@@ -99,6 +99,8 @@ lib/pdf.js       PDF 생성
 lib/db.js        IndexedDB 저장소
 ```
 
-## 크레딧
+## 라이선스
+
+[MIT](LICENSE)
 
 아이콘 일부는 [Lucide](https://lucide.dev)(ISC)와 Feather(MIT)에서 가져왔습니다. 라이선스 전문은 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)에 있습니다.
