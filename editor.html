@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Some icons: Lucide (ISC) / Feather (MIT), see THIRD_PARTY_NOTICES.txt -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>한장 — 캡처 편집</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body data-tool="select">
+  <header class="topbar">
+    <div class="tb-left">
+      <img class="logo" src="icons/icon-48.png" alt="한장">
+      <div class="doc">
+        <div class="doc-title">
+          <img id="fav" class="fav" alt="" hidden>
+          <span id="title">불러오는 중…</span>
+          <a id="open-src" class="src-link" target="_blank" rel="noopener" title="원본 페이지 열기" hidden>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+        </div>
+        <div class="doc-meta" id="meta"></div>
+      </div>
+    </div>
+
+    <div class="tb-right">
+      <div class="quality" id="quality" hidden title="저장 해상도">
+        <button data-q="1">표준</button>
+        <button data-q="hq" aria-pressed="true">고화질</button>
+      </div>
+      <button class="btn ghost" id="act-copy">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg>
+        복사
+      </button>
+      <button class="btn ghost" id="act-pdf">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13.5h7M8.5 17h5"/></svg>
+        PDF
+      </button>
+      <button class="btn ghost" id="act-jpg">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+        JPG
+      </button>
+      <button class="btn primary" id="act-png">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        PNG 저장
+      </button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden>
+    <span class="banner-dot"></span>
+    <span id="banner-text"></span>
+    <button class="banner-x" id="banner-x" title="닫기">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <main class="stage" id="stage">
+    <div class="pad" id="pad">
+      <div class="sheet" id="sheet">
+        <div class="content" id="content">
+          <div class="tiles" id="tiles"></div>
+          <div class="mosaics" id="mosaics"></div>
+          <svg class="layer hl" id="layer-hl" preserveAspectRatio="none"></svg>
+          <svg class="layer an" id="layer-an" preserveAspectRatio="none"></svg>
+          <textarea id="text-input" class="text-input" spellcheck="false" rows="1" wrap="off" hidden></textarea>
+        </div>
+        <div class="crop-ui" id="crop-ui" hidden>
+          <div class="crop-dim" data-d="t"></div>
+          <div class="crop-dim" data-d="b"></div>
+          <div class="crop-dim" data-d="l"></div>
+          <div class="crop-dim" data-d="r"></div>
+          <div class="crop-box" id="crop-box">
+            <div class="crop-grid"></div>
+            <span class="ch" data-h="nw"></span><span class="ch" data-h="n"></span><span class="ch" data-h="ne"></span>
+            <span class="ch" data-h="e"></span><span class="ch" data-h="se"></span><span class="ch" data-h="s"></span>
+            <span class="ch" data-h="sw"></span><span class="ch" data-h="w"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="cropbar" id="cropbar" hidden>
+    <span class="cb-label">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+      <b id="crop-size">0 × 0</b>
+    </span>
+    <button class="cb-btn" id="crop-visible" title="지금 화면에 보이는 부분으로">보이는 부분</button>
+    <button class="cb-btn" id="crop-all">전체</button>
+    <span class="cb-sep"></span>
+    <button class="cb-btn" id="crop-cancel">취소 <kbd>Esc</kbd></button>
+    <button class="cb-btn apply" id="crop-apply">자르기 <kbd>↵</kbd></button>
+  </div>
+
+  <nav class="dock" id="dock" aria-label="편집 도구"></nav>
+
+  <div class="zoom" id="zoom">
+    <button id="zoom-out" title="축소">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+    </button>
+    <button id="zoom-label" class="zoom-label" title="화면에 맞추기 / 100%">100%</button>
+    <button id="zoom-in" title="확대">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+    </button>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p id="loading-text">캡처를 불러오는 중…</p>
+  </div>
+
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

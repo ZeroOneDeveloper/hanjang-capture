@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "한장 — 전체 페이지 캡처",
+  "short_name": "한장",
+  "version": "1.0.0",
+  "description": "스크롤 끝까지 웹페이지 전체를 한 장으로 캡처하고, 자르기·펜·화살표·모자이크로 바로 편집해 PNG·JPG·PDF로 저장해요.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "한장 — 전체 페이지 캡처",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "unlimitedStorage", "clipboardWrite"],
+  "commands": {
+    "capture-full": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "전체 페이지 캡처 (캡처 중이면 멈추고 여기까지 보기)"
+    },
+    "capture-visible": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "보이는 영역만 캡처"
+    }
+  }
+}
